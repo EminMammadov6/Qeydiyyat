@@ -10,7 +10,14 @@ public sealed class RegistrationService
     internal string ValidateEmail(string email)
     {
         string error = User.ValidateEmail(email);
-        return error ?? GetDuplicateEmailError(email.Trim());
+        if (error is not null)
+        {
+            return error;
+        }
+        else
+        {
+            return GetDuplicateEmailError(email.Trim());
+        }
     }
 
     public bool TryRegister(

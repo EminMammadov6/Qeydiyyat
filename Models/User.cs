@@ -1,19 +1,11 @@
-using System.Security.Cryptography;
-
 namespace RegistrationApp.Models;
 
 public sealed class User : Person
 {
-    private readonly byte[] _passwordSalt;
-    private readonly byte[] _passwordHash;
-
     // Kənardakı kod new User(...) ilə yoxlamanı keçə bilməz.
-    private User(string name, string email, string password, string address, string gender)
+    private User(string name, string email, string address, string gender)
         : base(name, email, address, gender)
     {
-        _passwordSalt = RandomNumberGenerator.GetBytes(16);
-        _passwordHash = Rfc2898DeriveBytes.Pbkdf2(
-            password, _passwordSalt, 600_000, HashAlgorithmName.SHA256, 32);
     }
 
     public override string GetDisplayName()
@@ -26,40 +18,131 @@ public sealed class User : Person
         out User user, out string error)
     {
         user = null;
-        error = ValidateName(name) ?? ValidateEmail(email) ?? ValidatePassword(password)
-            ?? ValidateAddress(address) ?? ValidateGender(gender);
+        error = ValidateName(name);
+        if (error is null)
+        {
+            error = ValidateEmail(email);
+        }
+        if (error is null)
+        {
+            error = ValidatePassword(password);
+        }
+        if (error is null)
+        {
+            error = ValidateAddress(address);
+        }
+        if (error is null)
+        {
+            error = ValidateGender(gender);
+        }
+
         if (error is not null)
         {
             return false;
         }
-
-        user = new User(name.Trim(), email.Trim(), password, address.Trim(), gender.Trim());
-        error = string.Empty;
-        return true;
+        else
+        {
+            user = new User(name.Trim(), email.Trim(), address.Trim(), gender.Trim());
+            error = string.Empty;
+            return true;
+        }
     }
 
-    internal static string ValidateName(string name) =>
-        string.IsNullOrWhiteSpace(name) ? "Ad boş ola bilməz." : null;
+    internal static string ValidateName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return "Ad boş ola bilməz.";
+        }
+        else
+        {
+            return null;
+        }
+    }
 
-    internal static string ValidateEmail(string email) =>
-        email == null || !HasValidEmailFormat(email.Trim())
-            ? "Düzgün e-poçt ünvanı daxil et. Ünvan yalnız bir @ işarəsi içərməlidir." : null;
+    internal static string ValidateEmail(string email)
+    {
+        if (email is null || !HasValidEmailFormat(email.Trim()))
+        {
+            return "Düzgün e-poçt ünvanı daxil et. Ünvan yalnız bir @ işarəsi içərməlidir.";
+        }
+        else
+        {
+            return null;
+        }
+    }
 
-    internal static string ValidatePassword(string password) =>
-        password == null || password.Count(char.IsDigit) < 8 ||
-        !password.Any(char.IsUpper) ||
-        !password.Any(character => char.IsPunctuation(character) || char.IsSymbol(character))
-            ? "Parolda ən azı 8 rəqəm, 1 böyük hərf və 1 xüsusi simvol (məsələn, ., !, @) olmalıdır." : null;
+    internal static string ValidatePassword(string password)
+    {
+        const string error = "Parolda ən azı 8 rəqəm, 1 böyük hərf və 1 xüsusi simvol (məsələn, ., !, @) olmalıdır.";
 
-    internal static string ValidateAddress(string address) =>
-        string.IsNullOrWhiteSpace(address) ? "Ünvan boş ola bilməz." : null;
+        if (password is null)
+        {
+            return error;
+        }
+
+        int digitCount = 0;
+        bool hasUppercase = false;
+        bool hasSpecialCharacter = false;
+
+        foreach (char character in password)
+        {
+            if (char.IsDigit(character))
+            {
+                digitCount++;
+            }
+            else if (char.IsUpper(character))
+            {
+                hasUppercase = true;
+            }
+            else if (char.IsPunctuation(character) || char.IsSymbol(character))
+            {
+                hasSpecialCharacter = true;
+            }
+        }
+
+        if (digitCount < 8)
+        {
+            return error;
+        }
+        else if (!hasUppercase)
+        {
+            return error;
+        }
+        else if (!hasSpecialCharacter)
+        {
+            return error;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    internal static string ValidateAddress(string address)
+    {
+        if (string.IsNullOrWhiteSpace(address))
+        {
+            return "Ünvan boş ola bilməz.";
+        }
+        else
+        {
+            return null;
+        }
+    }
 
     internal static string ValidateGender(string gender)
     {
-        string value = gender?.Trim().Replace('İ', 'i').Replace('I', 'ı').ToLowerInvariant();
-        return value is "kişi" or "kisi" or "qadın" or "qadin"
-            ? null
-            : "Düzgün cins daxil et (kişi və ya qadın).";
+        if (gender is not null)
+        {
+            string value = gender.Trim().Replace('İ', 'i').Replace('I', 'ı').ToLowerInvariant();
+            if (value is "kişi" or "kisi" or "qadın" or "qadin")
+            {
+                return null;
+            }
+        }
+
+        return "Düzgün cins daxil et (kişi və ya qadın).";
     }
 
     private static bool HasValidEmailFormat(string email)
@@ -106,6 +189,13 @@ public sealed class User : Person
             }
         }
 
-        return atPosition != -1 && lastDomainDot != -1 && lastDomainDot < email.Length - 1;
+        if (atPosition != -1 && lastDomainDot != -1 && lastDomainDot < email.Length - 1)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }

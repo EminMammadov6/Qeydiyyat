@@ -3,10 +3,6 @@
   "WorkspaceRootPath": "C:\\Users\\user\\Desktop\\OPP_extentions\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C3E7F330-711F-CD83-C5E8-CD3B07E78569}|OPP_extentions.csproj|c:\\users\\user\\desktop\\opp_extentions\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C3E7F330-711F-CD83-C5E8-CD3B07E78569}|OPP_extentions.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C3E7F330-711F-CD83-C5E8-CD3B07E78569}|OPP_extentions.csproj|c:\\users\\user\\desktop\\opp_extentions\\services\\registrationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C3E7F330-711F-CD83-C5E8-CD3B07E78569}|OPP_extentions.csproj|solutionrelative:services\\registrationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -26,7 +22,7 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "Person.cs",
               "DocumentMoniker": "C:\\Users\\user\\Desktop\\OPP_extentions\\Models\\Person.cs",
               "RelativeDocumentMoniker": "Models\\Person.cs",
@@ -35,30 +31,18 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T20:51:40.576Z",
+              "IsPinned": true,
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\user\\Desktop\\OPP_extentions\\Models\\User.cs",
-              "RelativeDocumentMoniker": "Models\\User.cs",
-              "ToolTip": "C:\\Users\\user\\Desktop\\OPP_extentions\\Models\\User.cs",
-              "RelativeToolTip": "Models\\User.cs",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAAAGEAAABVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T09:29:49.549Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "RegistrationService.cs",
               "DocumentMoniker": "C:\\Users\\user\\Desktop\\OPP_extentions\\Services\\RegistrationService.cs",
               "RelativeDocumentMoniker": "Services\\RegistrationService.cs",
               "ToolTip": "C:\\Users\\user\\Desktop\\OPP_extentions\\Services\\RegistrationService.cs",
               "RelativeToolTip": "Services\\RegistrationService.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAkwAUAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T09:22:26.288Z",
               "EditorCaption": ""

@@ -28,10 +28,11 @@ while (true)
         out User user, out string error))
     {
         Console.WriteLine(error);
-        continue;
     }
-
-    Console.WriteLine(user.GetWelcomeMessage());
+    else
+    {
+        Console.WriteLine(user.GetWelcomeMessage());
+    }
 }
 
 static string ReadField(string prompt, Func<string, string> validate, bool allowExit = false)
@@ -50,7 +51,9 @@ static string ReadField(string prompt, Func<string, string> validate, bool allow
         {
             return value;
         }
-
-        Console.WriteLine(error);
+        else
+        {
+            Console.WriteLine(error);
+        }
     }
 }
